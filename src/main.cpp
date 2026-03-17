@@ -65,10 +65,13 @@ void setup() {
   display.setTextSize(1);             // Normal 1:1 pixel scale
   display.setTextColor(SSD1306_WHITE);        // Draw white text
   display.setCursor(0, 0);             // Start at top-left corner
-  display.println(i);
+  display.println("Loading...");
+  display.display();
 
   /*Initialize device*/
   Serial.println(F("Initializing I2C devices..."));
+  display.println("Init I2C dev.");
+  display.display();
   mpu.initialize();
   pinMode(INTERRUPT_PIN, INPUT);
 
@@ -76,14 +79,20 @@ void setup() {
   Serial.println(F("Testing MPU6050 connection..."));
   if(mpu.testConnection() == false){
     Serial.println("MPU6050 connection failed");
+    display.println("MPU6050 conn failed");
+    display.display();
     while(true);
   }
   else {
     Serial.println("MPU6050 connection successful");
+    display.println("MPU6050 conn OK");
+    display.display();
   }
 
   /* Initializate and configure the DMP*/
   Serial.println(F("Initializing DMP..."));
+  display.println("DMP init...");
+  display.display();
   devStatus = mpu.dmpInitialize();
 
   /* Supply your gyro offsets here, scaled for min sensitivity */
@@ -96,8 +105,16 @@ void setup() {
 
   /* Making sure it worked (returns 0 if so) */ 
   if (devStatus == 0) {
+    display.print("Calibrate accel...");
+    display.display();
     mpu.CalibrateAccel(100);  // Calibration Time: generate offsets and calibrate our MPU6050
+    display.println("OK");
+    display.display();
+    display.print("Calibrate gyro...");
+    display.display();
     mpu.CalibrateGyro(100);
+    display.println("OK");
+    display.display();
     Serial.println("These are the Active offsets: ");
     mpu.PrintActiveOffsets();
     Serial.println(F("Enabling DMP..."));   //Turning ON DMP
