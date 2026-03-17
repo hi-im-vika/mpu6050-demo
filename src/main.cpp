@@ -156,7 +156,7 @@ void loop() {
       Serial.println(ypr[2] * 180/M_PI);
       display.clearDisplay();
       display.setCursor(0, 0);             // Start at top-left corner
-      display.println(i);
+      display.printf("Yaw: %.2f\n", ypr[0] * 180/M_PI);
       display.display();
   }
 }
