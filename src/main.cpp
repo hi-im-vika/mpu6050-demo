@@ -21,8 +21,6 @@ Adafruit_SSD1306 display(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, OLED_RESET);
 MPU6050 mpu;
 
 int const INTERRUPT_PIN = D5;  // Define the interruption #0 pin
-bool blinkState;
-int i = 0;
 
 /*---MPU6050 Control/Status Variables---*/
 bool DMPReady = false;  // Set true if DMP init was successful
@@ -139,7 +137,6 @@ void setup() {
     // 1 = initial memory load failed
     // 2 = DMP configuration updates failed
   }
-  pinMode(LED_BUILTIN, OUTPUT);
 }
 
 void loop() {
@@ -157,13 +154,9 @@ void loop() {
       Serial.print(ypr[1] * 180/M_PI);
       Serial.print("\t");
       Serial.println(ypr[2] * 180/M_PI);
-      i++;
       display.clearDisplay();
       display.setCursor(0, 0);             // Start at top-left corner
       display.println(i);
       display.display();
-  /* Blink LED to indicate activity */
-  blinkState = !blinkState;
-  digitalWrite(LED_BUILTIN, blinkState);
   }
 }
