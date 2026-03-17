@@ -1,5 +1,12 @@
 #include <Arduino.h>
 
+/**
+ * Pinout details:
+ * SCL on GPIO5
+ * SDA on GPIO6
+ * INT on GPIO14
+ */
+
 // put function declarations here:
 int myFunction(int, int);
 
